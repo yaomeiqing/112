@@ -132,12 +132,14 @@ final class ThermalPrinter: NSObject, ObservableObject {
 
     // MARK: - CBCentralManagerDelegate
 
+    @objc(centralManagerDidUpdateState:)
     nonisolated func centralManagerDidUpdateState(_ central: CBCentralManager) {
         Task { @MainActor in
             if central.state != .poweredOn { self.status = "蓝牙未开启或不可用" }
         }
     }
 
+    @objc(centralManager:didDiscoverPeripheral:advertisementData:RSSI:)
     nonisolated func centralManager(_ central: CBCentralManager, didDiscover peripheral: CBPeripheral,
                                     advertisementData: [String: Any], rssi RSSI: NSNumber) {
         guard let name = peripheral.name, !name.isEmpty else { return }
@@ -148,6 +150,7 @@ final class ThermalPrinter: NSObject, ObservableObject {
         }
     }
 
+    @objc(centralManager:didConnectPeripheral:)
     nonisolated func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         Task { @MainActor in
             self.connectedName = peripheral.name ?? "打印机"
@@ -156,6 +159,7 @@ final class ThermalPrinter: NSObject, ObservableObject {
         }
     }
 
+    @objc(centralManager:didFailToConnectPeripheral:error:)
     nonisolated func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral,
                                     error: Error?) {
         Task { @MainActor in
@@ -165,6 +169,7 @@ final class ThermalPrinter: NSObject, ObservableObject {
 
     // MARK: - CBPeripheralDelegate
 
+    @objc(peripheral:didDiscoverServices:)
     nonisolated func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
         guard error == nil else { return }
         for service in peripheral.services ?? [] {
@@ -172,6 +177,7 @@ final class ThermalPrinter: NSObject, ObservableObject {
         }
     }
 
+    @objc(peripheral:didDiscoverCharacteristicsForService:error:)
     nonisolated func peripheral(_ peripheral: CBPeripheral,
                                 didDiscoverCharacteristicsFor service: CBService, error: Error?) {
         guard error == nil else { return }
