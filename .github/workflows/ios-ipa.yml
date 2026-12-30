@@ -51,8 +51,6 @@ jobs:
           echo "TEAM_ID=$TEAM_ID" >> $GITHUB_ENV
           echo "profile=$PROFILE_NAME team=$TEAM_ID"
 
-      - name: Patch entitlements team id
-        run: sed -i '' "s/TEAMID/$TEAM_ID/g" BerryChicPOS.entitlements
 
       - name: Archive
         run: |
@@ -65,8 +63,7 @@ jobs:
             -archivePath build/BerryChicPOS.xcarchive \
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM="$TEAM_ID" \
-            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
-            CODE_SIGN_ENTITLEMENTS="$PWD/BerryChicPOS.entitlements"
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME"
 
       - name: Export IPA
         run: |

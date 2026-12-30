@@ -28,10 +28,6 @@ PROFILE_NAME=$(/usr/libexec/PlistBuddy -c "Print :Name" "$PROFILE_PLIST")
 TEAM_ID=$(/usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" "$PROFILE_PLIST")
 echo "profile=$PROFILE_NAME team=$TEAM_ID"
 
-echo "== 3/5 回填 Team ID =="
-cp BerryChicPOS.entitlements BerryChicPOS.entitlements.bak
-sed -i '' "s/TEAMID/$TEAM_ID/g" BerryChicPOS.entitlements
-
 echo "== 4/5 xcodebuild archive =="
 rm -rf ../build-ios && mkdir -p ../build-ios
 xcodebuild archive \
@@ -43,7 +39,6 @@ xcodebuild archive \
   CODE_SIGN_STYLE=Manual \
   DEVELOPMENT_TEAM="$TEAM_ID" \
   PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
-  CODE_SIGN_ENTITLEMENTS="$ROOT/BerryChicPOS.entitlements"
 
 echo "== 5/5 导出 IPA =="
 cat > ../build-ios/ExportOptions.plist <<EOF
@@ -69,5 +64,4 @@ xcodebuild -exportArchive \
   -exportOptionsPlist ../build-ios/ExportOptions.plist \
   -exportPath ../build-ios/ipa
 
-mv BerryChicPOS.entitlements.bak BerryChicPOS.entitlements
 echo "完成：$ROOT/../build-ios/ipa/ 下的 .ipa 可直接用全能签 / 爱思助手安装"
