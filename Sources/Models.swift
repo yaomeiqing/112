@@ -21,21 +21,21 @@ struct Product: Codable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        id = c.decodeIfPresent(String.self, forKey: .id) ?? ""
-        code = c.decodeIfPresent(String.self, forKey: .code) ?? ""
-        styleNo = c.decodeIfPresent(String.self, forKey: .styleNo) ?? ""
-        color = c.decodeIfPresent(String.self, forKey: .color) ?? ""
-        size = c.decodeIfPresent(String.self, forKey: .size) ?? ""
-        pantsType = c.decodeIfPresent(String.self, forKey: .pantsType) ?? ""
-        barcode = c.decodeIfPresent(String.self, forKey: .barcode) ?? ""
-        wholesalePrice = c.decodeIfPresent(Double.self, forKey: .wholesalePrice) ?? 0
-        costPrice = c.decodeIfPresent(Double.self, forKey: .costPrice) ?? 0
-        retailPrice = c.decodeIfPresent(Double.self, forKey: .retailPrice) ?? 0
-        stock = c.decodeIfPresent(Int.self, forKey: .stock) ?? 0
-        minStock = c.decodeIfPresent(Int.self, forKey: .minStock) ?? 0
-        image = c.decodeIfPresent(String.self, forKey: .image) ?? ""
-        hidden = c.decodeIfPresent(Bool.self, forKey: .hidden) ?? false
-        updatedAt = c.decodeIfPresent(String.self, forKey: .updatedAt) ?? ""
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? ""
+        code = try c.decodeIfPresent(String.self, forKey: .code) ?? ""
+        styleNo = try c.decodeIfPresent(String.self, forKey: .styleNo) ?? ""
+        color = try c.decodeIfPresent(String.self, forKey: .color) ?? ""
+        size = try c.decodeIfPresent(String.self, forKey: .size) ?? ""
+        pantsType = try c.decodeIfPresent(String.self, forKey: .pantsType) ?? ""
+        barcode = try c.decodeIfPresent(String.self, forKey: .barcode) ?? ""
+        wholesalePrice = try c.decodeIfPresent(Double.self, forKey: .wholesalePrice) ?? 0
+        costPrice = try c.decodeIfPresent(Double.self, forKey: .costPrice) ?? 0
+        retailPrice = try c.decodeIfPresent(Double.self, forKey: .retailPrice) ?? 0
+        stock = try c.decodeIfPresent(Int.self, forKey: .stock) ?? 0
+        minStock = try c.decodeIfPresent(Int.self, forKey: .minStock) ?? 0
+        image = try c.decodeIfPresent(String.self, forKey: .image) ?? ""
+        hidden = try c.decodeIfPresent(Bool.self, forKey: .hidden) ?? false
+        updatedAt = try c.decodeIfPresent(String.self, forKey: .updatedAt) ?? ""
     }
 
     var displayName: String {
@@ -56,13 +56,13 @@ struct Customer: Codable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        id = c.decodeIfPresent(String.self, forKey: .id) ?? ""
-        name = c.decodeIfPresent(String.self, forKey: .name) ?? ""
-        phone = c.decodeIfPresent(String.self, forKey: .phone) ?? ""
-        tier = c.decodeIfPresent(String.self, forKey: .tier) ?? ""
-        creditLimit = c.decodeIfPresent(Double.self, forKey: .creditLimit) ?? 0
-        balance = c.decodeIfPresent(Double.self, forKey: .balance) ?? 0
-        totalAmount = c.decodeIfPresent(Double.self, forKey: .totalAmount) ?? 0
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? ""
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? ""
+        phone = try c.decodeIfPresent(String.self, forKey: .phone) ?? ""
+        tier = try c.decodeIfPresent(String.self, forKey: .tier) ?? ""
+        creditLimit = try c.decodeIfPresent(Double.self, forKey: .creditLimit) ?? 0
+        balance = try c.decodeIfPresent(Double.self, forKey: .balance) ?? 0
+        totalAmount = try c.decodeIfPresent(Double.self, forKey: .totalAmount) ?? 0
     }
 }
 
@@ -81,15 +81,15 @@ struct OrderItem: Codable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        id = c.decodeIfPresent(String.self, forKey: .id) ?? ""
-        productId = c.decodeIfPresent(String.self, forKey: .productId) ?? ""
-        code = c.decodeIfPresent(String.self, forKey: .code) ?? ""
-        styleNo = c.decodeIfPresent(String.self, forKey: .styleNo) ?? ""
-        color = c.decodeIfPresent(String.self, forKey: .color) ?? ""
-        size = c.decodeIfPresent(String.self, forKey: .size) ?? ""
-        pantsType = c.decodeIfPresent(String.self, forKey: .pantsType) ?? ""
-        qty = c.decodeIfPresent(Int.self, forKey: .qty) ?? 0
-        price = c.decodeIfPresent(Double.self, forKey: .price) ?? 0
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? ""
+        productId = try c.decodeIfPresent(String.self, forKey: .productId) ?? ""
+        code = try c.decodeIfPresent(String.self, forKey: .code) ?? ""
+        styleNo = try c.decodeIfPresent(String.self, forKey: .styleNo) ?? ""
+        color = try c.decodeIfPresent(String.self, forKey: .color) ?? ""
+        size = try c.decodeIfPresent(String.self, forKey: .size) ?? ""
+        pantsType = try c.decodeIfPresent(String.self, forKey: .pantsType) ?? ""
+        qty = try c.decodeIfPresent(Int.self, forKey: .qty) ?? 0
+        price = try c.decodeIfPresent(Double.self, forKey: .price) ?? 0
     }
 
     var amount: Double { Double(qty) * price }
@@ -120,25 +120,25 @@ struct SalesOrder: Codable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        id = c.decodeIfPresent(String.self, forKey: .id) ?? ""
-        orderNo = c.decodeIfPresent(String.self, forKey: .orderNo) ?? ""
-        operation = c.decodeIfPresent(String.self, forKey: .operation)
-        operationId = c.decodeIfPresent(String.self, forKey: .operationId) ?? ""
-        customerId = c.decodeIfPresent(String.self, forKey: .customerId) ?? ""
-        customerName = c.decodeIfPresent(String.self, forKey: .customerName) ?? ""
-        orderDate = c.decodeIfPresent(String.self, forKey: .orderDate) ?? ""
-        createdAt = c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
-        totalQty = c.decodeIfPresent(Int.self, forKey: .totalQty) ?? 0
-        subtotal = c.decodeIfPresent(Double.self, forKey: .subtotal) ?? 0
-        discountAmount = c.decodeIfPresent(Double.self, forKey: .discountAmount) ?? 0
-        finalAmount = c.decodeIfPresent(Double.self, forKey: .finalAmount) ?? 0
-        paidAmount = c.decodeIfPresent(Double.self, forKey: .paidAmount) ?? 0
-        unpaidAmount = c.decodeIfPresent(Double.self, forKey: .unpaidAmount) ?? 0
-        paymentMethod = c.decodeIfPresent(String.self, forKey: .paymentMethod) ?? ""
-        remark = c.decodeIfPresent(String.self, forKey: .remark) ?? ""
-        status = c.decodeIfPresent(String.self, forKey: .status) ?? "confirmed"
-        stockDeducted = c.decodeIfPresent(Bool.self, forKey: .stockDeducted) ?? false
-        items = c.decodeIfPresent([OrderItem].self, forKey: .items) ?? []
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? ""
+        orderNo = try c.decodeIfPresent(String.self, forKey: .orderNo) ?? ""
+        operation = try c.decodeIfPresent(String.self, forKey: .operation)
+        operationId = try c.decodeIfPresent(String.self, forKey: .operationId) ?? ""
+        customerId = try c.decodeIfPresent(String.self, forKey: .customerId) ?? ""
+        customerName = try c.decodeIfPresent(String.self, forKey: .customerName) ?? ""
+        orderDate = try c.decodeIfPresent(String.self, forKey: .orderDate) ?? ""
+        createdAt = try c.decodeIfPresent(String.self, forKey: .createdAt) ?? ""
+        totalQty = try c.decodeIfPresent(Int.self, forKey: .totalQty) ?? 0
+        subtotal = try c.decodeIfPresent(Double.self, forKey: .subtotal) ?? 0
+        discountAmount = try c.decodeIfPresent(Double.self, forKey: .discountAmount) ?? 0
+        finalAmount = try c.decodeIfPresent(Double.self, forKey: .finalAmount) ?? 0
+        paidAmount = try c.decodeIfPresent(Double.self, forKey: .paidAmount) ?? 0
+        unpaidAmount = try c.decodeIfPresent(Double.self, forKey: .unpaidAmount) ?? 0
+        paymentMethod = try c.decodeIfPresent(String.self, forKey: .paymentMethod) ?? ""
+        remark = try c.decodeIfPresent(String.self, forKey: .remark) ?? ""
+        status = try c.decodeIfPresent(String.self, forKey: .status) ?? "confirmed"
+        stockDeducted = try c.decodeIfPresent(Bool.self, forKey: .stockDeducted) ?? false
+        items = try c.decodeIfPresent([OrderItem].self, forKey: .items) ?? []
     }
 }
 
