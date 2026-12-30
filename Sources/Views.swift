@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import Combine
 import CoreBluetooth
 
 private func num(_ s: String) -> Double { Double(s.trimmed) ?? 0 }
@@ -32,17 +33,17 @@ struct OrderView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("开单（离线可用）").font(.title2).bold().foregroundColor(Color(red: 0.09, green: 0.37, blue: 0.65))
 
-                GroupBox("1. 选择客户") {
+                GroupBox(label: Text("1. 选择客户")) {
                     Picker("客户", selection: $customerIndex) {
                         Text("请选择客户").tag(0)
-                        ForEach(Array(customers.enumerated()), id: \.element.id) { idx, c in
-                            Text(c.name + (c.balance > 0 ? "（欠 ¥\(money(c.balance))）" : "")).tag(idx + 1)
+                        ForEach(Array(customers.enumerated()), id: \.element.id) { pair in
+                            Text(pair.element.name + (pair.element.balance > 0 ? "（欠 ¥\(money(pair.element.balance))）" : "")).tag(pair.offset + 1)
                         }
                     }
                     .pickerStyle(.menu)
                 }
 
-                GroupBox("2. 扫码 / 搜索款号、条码、颜色") {
+                GroupBox(label: Text("2. 扫码 / 搜索款号、条码、颜色")) {
                     HStack {
                         TextField("扫码枪直接扫或手输款号", text: $scanText)
                             .textFieldStyle(.roundedBorder)
@@ -72,11 +73,13 @@ struct OrderView: View {
                     }
                 }
 
-                GroupBox("3. 本单明细") {
+                GroupBox(label: Text("3. 本单明细")) {
                     if cart.isEmpty {
                         Text("暂无明细，扫码或点上方「+ 加入」").font(.caption).foregroundColor(.secondary)
                     } else {
-                        ForEach(Array(cart.enumerated()), id: \.element.id) { idx, item in
+                        ForEach(Array(cart.enumerated()), id: \.element.id) { pair in
+                            let item = pair.element
+                            let idx = pair.offset
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("\(item.styleNo) \(item.color) \(item.size)  ¥\(money(item.price))")
@@ -96,7 +99,7 @@ struct OrderView: View {
                     Text(summaryText).font(.headline).foregroundColor(Color(red: 0.09, green: 0.37, blue: 0.65))
                 }
 
-                GroupBox("4. 收款与备注") {
+                GroupBox(label: Text("4. 收款与备注")) {
                     HStack {
                         TextField("优惠", text: $discount).textFieldStyle(.roundedBorder)
                             .keyboardType(.decimalPad)
@@ -162,7 +165,6 @@ struct OrderView: View {
     private func addProduct(_ p: Product) {
         if let idx = cart.firstIndex(where: { $0.productId == p.id }) {
             cart[idx].qty += 1
-            cart[idx].amount = Double(cart[idx].qty) * cart[idx].price
         } else {
             var it = OrderItem()
             it.id = "oi-" + UUID().uuidString
@@ -174,7 +176,6 @@ struct OrderView: View {
             it.pantsType = p.pantsType
             it.qty = 1
             it.price = p.wholesalePrice
-            it.amount = p.wholesalePrice
             cart.append(it)
         }
     }
@@ -183,7 +184,6 @@ struct OrderView: View {
         guard idx < cart.count else { return }
         cart[idx].qty += delta
         if cart[idx].qty <= 0 { cart.remove(at: idx) }
-        else { cart[idx].amount = Double(cart[idx].qty) * cart[idx].price }
     }
 
     private func removeItem(_ idx: Int) {
@@ -336,7 +336,7 @@ struct NewStyleView: View {
                             .font(.caption).foregroundColor(.secondary)
                     }
                 }
-                GroupBox("款号与尺码矩阵（一次生成全尺码 SKU）") {
+                GroupBox(label: Text("款号与尺码矩阵（一次生成全尺码 SKU）")) {
                     TextField("款号，如 8816", text: $styleNo).textFieldStyle(.roundedBorder)
                     TextField("颜色，如 浅蓝", text: $color).textFieldStyle(.roundedBorder)
                     TextField("尺码，逗号分隔：27,28,29,30,31", text: $sizes).textFieldStyle(.roundedBorder)
@@ -435,7 +435,7 @@ struct SettingsView: View {
                 Text("账号：\(APIClient.shared.userName.isEmpty ? "未登录" : APIClient.shared.userName) · 上次同步 \(APIClient.shared.lastSync) · 待上传 \(st.pending) 笔")
                     .font(.caption).foregroundColor(.secondary)
 
-                GroupBox("登录 berrychic.site") {
+                GroupBox(label: Text("登录 berrychic.site")) {
                     TextField("账号", text: $username).textFieldStyle(.roundedBorder)
                     SecureField("密码", text: $password).textFieldStyle(.roundedBorder)
                     Button("登录并同步") { doLogin() }
@@ -449,7 +449,7 @@ struct SettingsView: View {
                     }.buttonStyle(.bordered).frame(maxWidth: .infinity)
                 }
 
-                GroupBox("蓝牙 / Wi-Fi 热敏打印机") {
+                GroupBox(label: Text("蓝牙 / Wi-Fi 热敏打印机")) {
                     Text("BLE：\(ThermalPrinter.shared.connectedName.isEmpty ? "未连接" : ThermalPrinter.shared.connectedName)")
                         .font(.caption)
                     Text(ThermalPrinter.shared.status).font(.caption).foregroundColor(.secondary)
@@ -469,7 +469,7 @@ struct SettingsView: View {
                         .font(.caption).foregroundColor(.secondary)
                 }
 
-                GroupBox("小票抬头与服务器") {
+                GroupBox(label: Text("小票抬头与服务器")) {
                     TextField("档口名称", text: $storeName).textFieldStyle(.roundedBorder)
                     TextField("地址", text: $storeAddress).textFieldStyle(.roundedBorder)
                     TextField("手机/微信", text: $storePhone).textFieldStyle(.roundedBorder)

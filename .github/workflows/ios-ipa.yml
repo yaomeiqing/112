@@ -62,6 +62,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath build/BerryChicPOS.xcarchive \
             CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="iPhone Distribution" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME"
 

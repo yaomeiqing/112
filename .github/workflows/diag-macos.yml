@@ -2,6 +2,10 @@ name: Diag Macos
 on: [workflow_dispatch, push]
 jobs:
   hello:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-13, macos-15]
+    runs-on: ${{ matrix.runner }}
     steps:
       - run: sw_vers && xcodebuild -version

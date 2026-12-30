@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CoreBluetooth
 import Network
 
@@ -89,19 +90,17 @@ final class ThermalPrinter: NSObject, ObservableObject {
     private func writeBLE(_ data: Data, peripheral p: CBPeripheral, characteristic ch: CBCharacteristic,
                           completion: @escaping (String) -> Void) {
         let type: CBCharacteristicWriteType = ch.properties.contains(.write) ? .withResponse : .withoutResponse
-        let chunk = 180
-        DispatchQueue.global(qos: .userInitiated).async {
+        let chunk = 120
+        Task { @MainActor in
             var offset = 0
             while offset < data.count {
                 let end = min(offset + chunk, data.count)
                 p.writeValue(data.subdata(in: offset..<end), for: ch, type: type)
                 offset = end
-                Thread.sleep(forTimeInterval: 0.02)
+                try? await Task.sleep(nanoseconds: 25_000_000)
             }
-            DispatchQueue.main.async {
-                self.status = "小票已发送"
-                completion("小票已发送至 \(self.connectedName)")
-            }
+            self.status = "小票已发送"
+            completion("小票已发送至 \(self.connectedName)")
         }
     }
 

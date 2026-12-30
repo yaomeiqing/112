@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import Combine
 
 /// 同步引擎：先上传离线队列（幂等 operationId），无积压后再拉全量库存与客户
 @MainActor
