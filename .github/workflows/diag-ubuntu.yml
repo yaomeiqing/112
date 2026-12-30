@@ -1,0 +1,12 @@
+name: Diag Ubuntu
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/diag-ubuntu.yml"
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo
+        run: echo "ubuntu runner ok"
