@@ -258,7 +258,7 @@ enum ReceiptBuilder {
             if !foot.trimmingCharacters(in: .whitespaces).isEmpty { line(String(foot).trimmingCharacters(in: .whitespaces)) }
         }
         append(left)
-        append(contentsOf: [0x0A, 0x0A, 0x0A])
+        append([0x0A, 0x0A, 0x0A])
         append(cut)
         return data
     }
