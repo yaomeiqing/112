@@ -35,10 +35,23 @@ jobs:
           set -e
           echo "$IOS_P12_BASE64" | base64 --decode > cert.p12
           security create-keychain -p actions build.keychain
+          security set-keychain-settings -lut 21600 build.keychain
+          security list-keychains -d user -s build.keychain $(security list-keychains -d user | sed 's/"//g' | tr '\n' ' ')
           security default-keychain -s build.keychain
           security unlock-keychain -p actions build.keychain
           security import cert.p12 -k build.keychain -P "$IOS_P12_PASSWORD" -A
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k actions build.keychain
+          # 补齐 Apple WWDR 中间证书，避免自签 P12 缺证书链导致 codesign 失败
+          for u in https://www.apple.com/certificateauthority/AppleWWDRCAG2.cer https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer; do
+            f=$(basename "$u")
+            curl -fsSL --max-time 30 -o "$f" "$u" && security import "$f" -k build.keychain || echo "skip $f"
+          done
+          # 证书本身不被系统信任时，把叶子证书设为受信任根，保证 codesign 可用
+          security find-certificate -c "iPhone Distribution" -p build.keychain > leaf.pem || true
+          if [ -s leaf.pem ]; then
+            sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain leaf.pem || true
+          fi
+          security find-identity -v -p codesigning build.keychain || true
 
       - name: Install provisioning profile
         env:
