@@ -51,7 +51,7 @@ cat > ../build-ios/ExportOptions.plist <<EOF
   <key>signingStyle</key><string>manual</string>
   <key>provisioningProfiles</key>
   <dict>
-    <key>site.berrychic.pos.native</key><string>${PROFILE_NAME}</string>
+    <key>io.persimmon8379.onyx7959</key><string>${PROFILE_NAME}</string>
   </dict>
   <key>compileBitcode</key><false/>
   <key>stripSwiftSymbols</key><true/>
