@@ -20,7 +20,7 @@ private let printerCharUUIDs: [CBUUID] = [
 /// iOS 热敏打印：BLE (CoreBluetooth) 与 Wi-Fi/网口 (TCP 9100) 双通道。
 /// 注意：iOS 不开放经典蓝牙 SPP，仅支持 MFi 或 BLE/Wi-Fi 打印机。
 @MainActor
-final class ThermalPrinter: NSObject, ObservableObject {
+final class ThermalPrinter: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     static let shared = ThermalPrinter()
 
     @Published var discovered: [CBPeripheral] = []
