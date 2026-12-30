@@ -46,11 +46,7 @@ jobs:
             f=$(basename "$u")
             curl -fsSL --max-time 30 -o "$f" "$u" && security import "$f" -k build.keychain || echo "skip $f"
           done
-          # 证书本身不被系统信任时，把叶子证书设为受信任根，保证 codesign 可用
-          security find-certificate -c "iPhone Distribution" -p build.keychain > leaf.pem || true
-          if [ -s leaf.pem ]; then
-            sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain leaf.pem || true
-          fi
+          # 不改系统 trust settings：设为 trustRoot 会让 Xcode 报 Invalid trust settings
           security find-identity -v -p codesigning build.keychain || true
 
       - name: Install provisioning profile
