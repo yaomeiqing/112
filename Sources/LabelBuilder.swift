@@ -141,7 +141,7 @@ enum LabelBuilder {
             var y = pad
             for r in rows {
                 var mul = r.mul
-                if textWidth(r.text, mul) > maxTextDots { mul = 1 }
+                if textWidth(r.text, mul: mul) > maxTextDots { mul = 1 }
                 let text = trim(r.text, maxDots: maxTextDots, mul: mul)
                 parts.append(contentsOf: textCmd(x: pad, y: y, text: text, mul: mul, bold: false))
                 y += min(rowHeight, mul * 24 + 10)
