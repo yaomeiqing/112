@@ -15,6 +15,8 @@
 		C10000000000000000000006 /* SyncEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* SyncEngine.swift */; };
 		C10000000000000000000007 /* ThermalPrinter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* ThermalPrinter.swift */; };
 		C10000000000000000000008 /* CameraTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* CameraTools.swift */; };
+		C1000000000000000000000A /* LabelBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* LabelBuilder.swift */; };
+		C1000000000000000000000B /* LabelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* LabelView.swift */; };
 		C10000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -27,6 +29,8 @@
 		B10000000000000000000006 /* SyncEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncEngine.swift; sourceTree = "<group>"; };
 		B10000000000000000000007 /* ThermalPrinter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermalPrinter.swift; sourceTree = "<group>"; };
 		B10000000000000000000008 /* CameraTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraTools.swift; sourceTree = "<group>"; };
+		B1000000000000000000000B /* LabelBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelBuilder.swift; sourceTree = "<group>"; };
+		B1000000000000000000000C /* LabelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelView.swift; sourceTree = "<group>"; };
 		B10000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B1000000000000000000000A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B10000000000000000000010 /* BerryChicPOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BerryChicPOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -64,6 +68,8 @@
 				B10000000000000000000006 /* SyncEngine.swift */,
 				B10000000000000000000007 /* ThermalPrinter.swift */,
 				B10000000000000000000008 /* CameraTools.swift */,
+				B1000000000000000000000B /* LabelBuilder.swift */,
+				B1000000000000000000000C /* LabelView.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -170,6 +176,8 @@
 				C10000000000000000000006 /* SyncEngine.swift in Sources */,
 				C10000000000000000000007 /* ThermalPrinter.swift in Sources */,
 				C10000000000000000000008 /* CameraTools.swift in Sources */,
+				C1000000000000000000000A /* LabelBuilder.swift in Sources */,
+				C1000000000000000000000B /* LabelView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

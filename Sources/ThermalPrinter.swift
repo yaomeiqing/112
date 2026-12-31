@@ -76,7 +76,11 @@ final class ThermalPrinter: NSObject, ObservableObject, CBCentralManagerDelegate
     }
 
     func print(_ order: SalesOrder, completion: @escaping (String) -> Void) {
-        let data = ReceiptBuilder.receipt(for: order)
+        send(ReceiptBuilder.receipt(for: order), completion: completion)
+    }
+
+    /// 发送任意打印数据流（ESC/POS 小票或 TSPL 标签）
+    func send(_ data: Data, completion: @escaping (String) -> Void) {
         if let p = peripheral, let ch = writeChar {
             writeBLE(data, peripheral: p, characteristic: ch, completion: completion)
         } else if !tcpHost.isEmpty {
@@ -99,8 +103,8 @@ final class ThermalPrinter: NSObject, ObservableObject, CBCentralManagerDelegate
                 offset = end
                 try? await Task.sleep(nanoseconds: 25_000_000)
             }
-            self.status = "小票已发送"
-            completion("小票已发送至 \(self.connectedName)")
+            self.status = "打印数据已发送"
+            completion("已发送至 \(self.connectedName)")
         }
     }
 

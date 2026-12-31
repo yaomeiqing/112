@@ -22,6 +22,8 @@ struct ContentView: View {
                     .tabItem { Label("库存", systemImage: "square.stack.3d.up.fill") }
                 NewStyleView()
                     .tabItem { Label("拍新款", systemImage: "camera.fill") }
+                LabelView()
+                    .tabItem { Label("打标签", systemImage: "tag.fill") }
                 SettingsView(loggedIn: $loggedIn)
                     .tabItem { Label("设置", systemImage: "gearshape.fill") }
             } else {
